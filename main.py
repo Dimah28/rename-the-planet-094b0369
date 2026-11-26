@@ -19,11 +19,17 @@ ENTRY = (
 def check_shape(text: str) -> None:
     """Fail loudly if the line breaks the bounty gate (one line,
     1-200 characters, not only whitespace) instead of submitting a
-    bad entry."""
+    bad entry. Also require the line to actually name the planet it
+    renames and to end with a full stop, so a truncated or off-topic
+    line can never pass as the entry."""
     if not 1 <= len(text) <= 200:
         raise ValueError(f"entry is {len(text)} characters, must be 1-200")
     if "\n" in text or not text.strip():
         raise ValueError("entry must be a single non-blank line")
+    if "Saturn" not in text:
+        raise ValueError("entry must name the planet it renames")
+    if not text.endswith("."):
+        raise ValueError("entry must end with a full stop")
 
 
 def main() -> int:
